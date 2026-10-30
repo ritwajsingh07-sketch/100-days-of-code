@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    FILE *file = fopen("input.txt", "r");
+    if (file == NULL) {
+        printf("Error opening input.txt!\n");
+        return 1;
+    }
+
+    char ch;
+    int vowels = 0;
+    int consonants = 0;
+
+    while ((ch = fgetc(file)) != EOF) {
+        ch = tolower(ch);
+        
+        if (ch >= 'a' && ch <= 'z') {
+            if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                vowels++;
+            } else {
+                consonants++;
+            }
+        }
+    }
+
+    fclose(file);
+
+    printf("Total Vowels: %d\n", vowels);
+    printf("Total Consonants: %d\n", consonants);
+
+    return 0;
+}
